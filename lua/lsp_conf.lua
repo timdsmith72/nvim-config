@@ -217,6 +217,10 @@ vim.api.nvim_create_autocmd("LspProgress", {
       progress_msg = "done"
     end
 
+    if progress_msg == nil then
+      return
+    end
+
     local msg_id = "lsp." .. ev.data.client_id
     local msg = progress_title .. " " .. progress_msg
     show_lsp_progress(msg_id, msg, client_name, value.kind, value.percentage)

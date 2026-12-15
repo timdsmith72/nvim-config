@@ -22,7 +22,7 @@ api.nvim_create_autocmd({ "TextYankPost" }, {
   pattern = "*",
   group = yank_group,
   callback = function()
-    vim.hl.on_yank { higroup = "YankColor", timeout = 300 }
+    vim.hl.hl_op { higroup = "YankColor", timeout = 300 }
   end,
 })
 
@@ -65,16 +65,6 @@ api.nvim_create_autocmd({ "FileChangedShellPost" }, {
   group = "auto_read",
   callback = function()
     vim._log("File changed on disk: buffer reloaded!", vim.log.levels.INFO)
-  end,
-})
-
-api.nvim_create_autocmd({ "FocusGained", "CursorHold" }, {
-  pattern = "*",
-  group = "auto_read",
-  callback = function()
-    if fn.getcmdwintype() == "" then
-      vim.cmd("checktime")
-    end
   end,
 })
 
