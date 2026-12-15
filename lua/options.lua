@@ -21,9 +21,9 @@ vim.o.timeoutlen = 500
 vim.o.updatetime = 500 -- For CursorHold events
 
 -- Adding cursor visibility
-o.cursorline = true
-o.cursorlineopt = "screenline"
-o.cursorcolumn = true
+vim.o.cursorline = true
+vim.o.cursorlineopt = "screenline"
+vim.o.cursorcolumn = true
 
 -- Clipboard settings, always use clipboard for all delete, yank, change, put
 -- operation, see https://stackoverflow.com/q/30691466/6064933
